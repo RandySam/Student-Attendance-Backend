@@ -4,6 +4,7 @@ import com.example.appbinus.entity.Attendance;
 import com.example.appbinus.entity.Student;
 import com.example.appbinus.repository.AttendanceRepository;
 import com.example.appbinus.repository.StudentRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -12,6 +13,7 @@ import java.time.*;
 import java.util.List;
 
 @Component
+@RequiredArgsConstructor
 public class AttendanceScheduler {
 
     @Autowired
@@ -37,11 +39,11 @@ public class AttendanceScheduler {
                 Attendance attendance = new Attendance();
                 attendance.setStudent(student);
                 attendance.setAttendanceDate(today);
-                attendance.setStatus("Alfa");
+                attendance.setStatus("Absent");
                 attendanceRepository.save(attendance);
             }
         }
 
-        System.out.println("✅ Auto-mark Alfa selesai untuk tanggal " + today);
+        System.out.println("✅ Auto-mark Absent selesai untuk tanggal " + today);
     }
 }
