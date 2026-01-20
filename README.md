@@ -1,8 +1,5 @@
-# API SPEC
+# Student Attendance App
 
-## POST Absent:
-Request:
-- 
-
-Response:
-- 
+Monorepo containing:
+- Spring Boot backend API
+- Flutter mobile application
